@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Concerns | ACeS Sync</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/student-dashboard.css">
+
+    <style>
+        .concerns-page {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 25px;
+        }
+
+        .concerns-heading h1 {
+            color: #071d43;
+            margin-bottom: 8px;
+        }
+
+        .concerns-heading p {
+            color: #758198;
+        }
+
+        .concern-form,
+        .concern-history {
+            background: #fff;
+            padding: 25px;
+            margin-top: 22px;
+            border-radius: 14px;
+            border-top: 5px solid #f5a623;
+            box-shadow: 0 8px 24px rgba(7, 29, 67, .09);
+        }
+
+        .concern-form label {
+            display: block;
+            color: #071d43;
+            font-weight: 600;
+            margin: 15px 0 8px;
+        }
+
+        .concern-form input,
+        .concern-form select,
+        .concern-form textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce3ee;
+            border-radius: 8px;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .concern-form textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .concern-submit {
+            margin-top: 18px;
+            padding: 13px 25px;
+            background: #071d43;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .concern-submit:hover {
+            background: #102f66;
+        }
+
+        .concern-item {
+            padding: 18px;
+            border: 1px solid #dce3ee;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .concern-item h3 {
+            color: #071d43;
+            margin: 0 0 8px;
+        }
+
+        .concern-message {
+            color: #17243b;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .concern-meta {
+            color: #758198;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        .concern-status {
+            display: inline-block;
+            background: #fff3d9;
+            color: #946000;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .concern-empty {
+            text-align: center;
+            padding: 30px;
+            color: #758198;
+            background: #f4f6fa;
+            border-radius: 10px;
+        }
+
+        .concern-back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #071d43;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        @media (max-width: 650px) {
+            .concerns-page {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section id="studentPage" class="page">
+
+        <header class="student-header">
+            <div class="student-header-left">
+                <button
+                    type="button"
+                    class="student-menu-toggle"
+                    id="studentMenuToggle"
+                    aria-label="Open menu">
+                    ☰
+                </button>
+
+                <a href="student-dashboard.html" class="student-brand">
+                    ACeS Sync
+                </a>
+            </div>
+
+            <div>
+                <span>Academic Year 2026-2027</span>
+                <button type="button" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="student-menu-overlay" id="studentMenuOverlay"></div>
+
+        <aside class="student-sidebar" id="studentSidebar">
+            <div class="sidebar-brand">
+                <h2>ACeS Sync</h2>
+                <p>Student Portal</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="student-dashboard.html" class="student-nav-link">
+                    Dashboard
+                </a>
+
+                <a href="student-profile.html" class="student-nav-link">
+                    My Profile
+                </a>
+
+                <a href="student-payments.html" class="student-nav-link">
+                    Tuition & Payments
+                </a>
+
+                <a href="student-permits.html" class="student-nav-link">
+                    Exam Permit
+                </a>
+
+                <a href="student-announcements.html" class="student-nav-link">
+                    Announcements
+                </a>
+
+                <a href="student-notifications.html" class="student-nav-link">
+                    Notifications
+                </a>
+
+                <a href="student-concerns.html"
+                   class="student-nav-link active">
+                    My Concerns
+                </a>
+            </nav>
+        </aside>
+
+        <main class="concerns-page">
+
+            <div class="concerns-heading">
+                <h1>My Concerns</h1>
+                <p>
+                    Send your questions, concerns, or requests
+                    to the school administration.
+                </p>
+            </div>
+
+            <section class="concern-form">
+                <h2>Submit a Concern</h2>
+
+                <form id="concernForm">
+
+                    <label for="concernSubject">Subject</label>
+                    <input
+                        type="text"
+                        id="concernSubject"
+                        placeholder="Enter your concern subject"
+                        required>
+
+                    <label for="concernCategory">Concern Category</label>
+                    <select id="concernCategory" required>
+                        <option value="">Select category</option>
+                        <option value="Academic">Academic</option>
+                        <option value="Payment">Payment</option>
+                        <option value="Enrollment">Enrollment</option>
+                        <option value="Schedule">Schedule</option>
+                        <option value="Technical">Technical Support</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label for="concernMessage">Your Message</label>
+                    <textarea
+                        id="concernMessage"
+                        placeholder="Explain your concern here..."
+                        required></textarea>
+
+                    <button type="submit" class="concern-submit">
+                        Send Concern
+                    </button>
+
+                    <p id="concernFeedback" role="status"></p>
+
+                </form>
+            </section>
+
+            <section class="concern-history">
+                <h2>My Submitted Concerns</h2>
+
+                <div id="concernHistory">
+                    <div class="concern-empty">
+                        Loading your concerns...
+                    </div>
+                </div>
+            </section>
+
+            <a href="student-dashboard.html" class="concern-back">
+                ← Back to Dashboard
+            </a>
+
+        </main>
+
+    </section>
+
+    <script src="../js/student-concerns.js" defer></script>
+
+</body>
+</html>

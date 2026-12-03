@@ -417,13 +417,30 @@
                 <option>ICT Programming</option>
             </select>
 
+<!-- ADD THIS SEMESTER DROPDOWN -->
+<label for="studentSemester">Semester</label>
+<select id="studentSemester">
+    <option value="">Select Semester</option>
+    <option value="1st Semester">1st Semester</option>
+    <option value="2nd Semester">2nd Semester</option>
+    <option value="3rd Semester">3rd Semester</option>
+    <option value="4th Semester">4th Semester</option>
+</select>
+
+
+
             <label for="studentSectionAdmin">Section</label>
             <input type="text" id="studentSectionAdmin"
                    placeholder="Example: 3A">
 
             <label for="tuitionExact">Tuition Fee (₱)</label>
             <input type="number" id="tuitionExact"
-                   placeholder="Enter amount" min="0" step="0.01">
+                 placeholder="Automatically loaded from Fee Management"
+                 min="0" step="0.01" readonly>
+
+<p id="tuitionAutoMessage">
+    Select Course, Year, and Semester to load tuition fee.
+</p>
 
             <label for="discountPercent">Scholar / Honor Discount (%)</label>
             <input type="number" id="discountPercent"
@@ -548,7 +565,8 @@
                     <option value="">All Semesters</option>
                     <option value="1st Semester">1st Semester</option>
                     <option value="2nd Semester">2nd Semester</option>
-                    <option value="Summer">Summer</option>
+                    <option value="3rd Semester">3rd Semester</option>
+                    <option value="4th Semester">4th Semester</option>
                 </select>
             </div>
 
@@ -624,7 +642,8 @@
                     <option value="">Select Semester</option>
                     <option>1st Semester</option>
                     <option>2nd Semester</option>
-                    <option>Summer</option>
+                    <option>3rd Semester</option>
+                    <option>4th Semester</option>
                 </select>
 
                 <label for="feeAmount">Tuition / Required Fee (₱)</label>
@@ -779,7 +798,14 @@
 
 </section>
 
-<!-- JAVASCRIPT -->
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="../js/Supabase.js" defer></script>
+
+<!-- ADMIN SECURITY -->
+<script src="../js/admin-auth.js" defer></script>
+
+<!-- EXISTING DASHBOARD FEATURES -->
 <script src="../js/admin-dashboard.js" defer></script>
 <script src="../js/menu.js" defer></script>
 

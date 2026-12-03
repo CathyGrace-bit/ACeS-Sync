@@ -95,42 +95,76 @@ function showLogin(type) {
     }
 }
 
+
 /* =====================================================
    ADMIN LOGIN
-   DEMO ACCOUNT: admin / 1234
+   SUPABASE AUTHENTICATION
 ===================================================== */
 
-function adminLogin(event) {
+async function adminLogin(event) {
     if (event) event.preventDefault();
 
-    const username = getValue("adminId");
+    const email = getValue("adminId");
     const password = getValue("adminPassword");
 
-    if (!username || !password) {
+    if (!email || !password) {
         showMessage(
             "adminLoginMessage",
-            "Please enter your admin ID and password."
+            "Please enter your admin email and password."
         );
         return;
     }
 
-    if (username === "admin" && password === "1234") {
+    if (typeof supabaseClient === "undefined") {
+        showMessage(
+            "adminLoginMessage",
+            "Supabase is not initialized."
+        );
+        return;
+    }
+
+    showMessage("adminLoginMessage", "Signing in...", "success");
+
+    try {
+        const { data, error } =
+            await supabaseClient.auth.signInWithPassword({
+                email,
+                password
+            });
+
+        if (error) throw error;
+
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("profiles")
+                .select("role")
+                .eq("id", data.user.id)
+                .single();
+
+        if (profileError) throw profileError;
+
+        if (profile.role !== "admin") {
+            await supabaseClient.auth.signOut();
+
+            showMessage(
+                "adminLoginMessage",
+                "Access denied. This is not an Admin account."
+            );
+            return;
+        }
+
         saveSession("admin");
 
+        window.location.href = "admin-dashboard.html";
+
+    } catch (error) {
+        console.error("Admin login error:", error);
+
         showMessage(
             "adminLoginMessage",
-            "Login successful. Opening Admin Dashboard...",
-            "success"
+            "Login failed. Please check your email and password."
         );
-
-        window.location.href = "admin-dashboard.html";
-        return;
     }
-
-    showMessage(
-        "adminLoginMessage",
-        "Incorrect admin ID or password."
-    );
 }
 
 /* =====================================================
@@ -199,7 +233,12 @@ function studentLogin(event) {
    CHECK EXISTING SESSION
 ===================================================== */
 
-function checkExistingSession() {
+
+/* =====================================================
+   CHECK EXISTING SESSION
+===================================================== */
+
+async function checkExistingSession() {
     try {
         const session = JSON.parse(
             localStorage.getItem(SESSION_KEY)
@@ -208,6 +247,32 @@ function checkExistingSession() {
         if (!session) return;
 
         if (session.role === "admin") {
+            if (typeof supabaseClient === "undefined") {
+                localStorage.removeItem(SESSION_KEY);
+                return;
+            }
+
+            const { data, error } =
+                await supabaseClient.auth.getSession();
+
+            if (error || !data.session) {
+                localStorage.removeItem(SESSION_KEY);
+                return;
+            }
+
+            const { data: profile, error: profileError } =
+                await supabaseClient
+                    .from("profiles")
+                    .select("role")
+                    .eq("id", data.session.user.id)
+                    .single();
+
+            if (profileError || profile?.role !== "admin") {
+                await supabaseClient.auth.signOut();
+                localStorage.removeItem(SESSION_KEY);
+                return;
+            }
+
             window.location.replace("admin-dashboard.html");
             return;
         }
@@ -235,6 +300,7 @@ function checkExistingSession() {
         localStorage.removeItem(SESSION_KEY);
     }
 }
+
 
 /* =====================================================
    INITIALIZE LOGIN PAGE

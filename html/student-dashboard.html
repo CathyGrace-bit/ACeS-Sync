@@ -9,11 +9,6 @@
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/student-dashboard.css">
-    ```html
-<a href="student-notifications.html" class="student-nav-link">
-    Notifications
-</a>
-```
 </head>
 
 <body>
@@ -35,13 +30,22 @@
             </button>
 
             <div class="student-brand">
-                <strong>ACeS Sync</strong>
-                <span>Student Dashboard</span>
+
+                <img src="../image.jpg"
+                     alt="ACLC Mandaue Logo"
+                     style="width:55px;height:55px;object-fit:contain;">
+
+                <div>
+                    <strong>ACeS Sync</strong>
+                    <span>Student Dashboard</span>
+                </div>
+
             </div>
 
         </div>
 
         <div class="student-header-actions">
+
             <span>Academic Year 2026-2027</span>
 
             <button type="button"
@@ -49,6 +53,7 @@
                     onclick="logout()">
                 ⇥ Logout
             </button>
+
         </div>
 
     </header>
@@ -61,8 +66,14 @@
     <aside id="studentSidebar" class="student-sidebar">
 
         <div class="student-sidebar-brand">
+
+            <img src="../image.jpg"
+                 alt="ACLC Mandaue Logo"
+                 style="width:65px;height:65px;object-fit:contain;">
+
             <strong>ACeS Sync</strong>
             <span>Student Portal</span>
+
         </div>
 
         <nav class="student-sidebar-nav">
@@ -97,6 +108,12 @@
                 Announcements
             </a>
 
+            <a href="student-notifications.html"
+               class="student-nav-link">
+                <span>♧</span>
+                Notifications
+            </a>
+
             <a href="student-concerns.html"
                class="student-nav-link">
                 <span>✉</span>
@@ -106,11 +123,13 @@
         </nav>
 
         <div class="student-sidebar-footer">
+
             <button type="button"
                     class="student-sidebar-logout"
                     onclick="logout()">
                 ⇥ Logout
             </button>
+
         </div>
 
     </aside>
@@ -306,6 +325,7 @@
                         </label>
 
                         <select id="paymentMethod">
+
                             <option value="Digital Bank">
                                 ACLC Digital Bank
                             </option>
@@ -313,6 +333,7 @@
                             <option value="Cashier">
                                 Cashier
                             </option>
+
                         </select>
                     </div>
 
@@ -340,9 +361,11 @@
                 </div>
 
                 <div id="paymentHistory" class="payment-history">
+
                     <p class="empty-state">
                         No payment history yet.
                     </p>
+
                 </div>
 
             </section>
